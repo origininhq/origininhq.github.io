@@ -30,3 +30,41 @@ if(f){
    if(!r.ok)throw 0;f.reset();out.textContent="Enquiry received. We’ll be in touch."}
   catch{out.textContent="That didn’t send. Try again or message us on WhatsApp."}
   send.disabled=false}}
+
+/* liquid chrome background (WebGL). Falls back to plain black if WebGL is unavailable. */
+(()=>{
+ const cv=document.createElement("canvas");cv.id="liquid";cv.setAttribute("aria-hidden","true");document.body.prepend(cv);
+ const gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});
+ if(!gl)return;
+ const vs="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+ const fs=`precision mediump float;uniform vec2 R;uniform float T;uniform vec2 M;
+ float H(vec2 p){float t=T*.12;
+  for(int i=0;i<4;i++){float f=float(i)+1.;p+=vec2(sin(p.y*.84*f+t*f+f),cos(p.x*.72*f-t*f*.8))*(.55/f);}
+  return sin(p.x*1.3+p.y*.7)+.6*sin(p.y*1.9-p.x*.5);}
+ void main(){
+  vec2 uv=gl_FragCoord.xy/R;vec2 p=(uv-.5)*vec2(R.x/R.y,1.)*3.2;float e=.02;
+  float h0=H(p);
+  vec3 n=normalize(vec3(H(p-vec2(e,0.))-H(p+vec2(e,0.)),H(p-vec2(0.,e))-H(p+vec2(0.,e)),e*3.));
+  vec3 L=normalize(vec3(-.35+(M.x-.5)*.8,.55+(M.y-.5)*.6,.75));
+  vec3 Hh=normalize(L+vec3(0.,0.,1.));
+  float spec=pow(max(dot(n,Hh),0.),60.);
+  float band=pow(.5+.5*sin(n.x*7.+n.y*5.+h0*.8),10.);
+  float rim=pow(1.-n.z,2.5);
+  float c=(spec+band*rim*.9)*.7;
+  c*=smoothstep(1.4,.15,length(uv-.5)*1.5);
+  gl_FragColor=vec4(vec3(pow(c,.9)),1.);}`;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);
+ if(!gl.getProgramParameter(pg,gl.LINK_STATUS))return;
+ gl.useProgram(pg);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const al=gl.getAttribLocation(pg,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ const uR=gl.getUniformLocation(pg,"R"),uT=gl.getUniformLocation(pg,"T"),uM=gl.getUniformLocation(pg,"M");
+ let mx=.5,my=.5,tx=.5,ty=.5;
+ const size=()=>{const q=innerWidth<800?.45:.6;cv.width=Math.max(2,innerWidth*q|0);cv.height=Math.max(2,innerHeight*q|0);gl.viewport(0,0,cv.width,cv.height)};
+ const draw=t=>{mx+=(tx-mx)*.05;my+=(ty-my)*.05;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t/1000);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+ size();
+ addEventListener("pointermove",e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight});
+ if(rm){addEventListener("resize",()=>{size();draw(8000)});draw(8000)}
+ else{addEventListener("resize",size);const loop=t=>{draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+})();

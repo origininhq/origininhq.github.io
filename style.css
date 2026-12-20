@@ -75,3 +75,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .two,.svc,.fgrid{grid-template-columns:1fr;gap:28px}section{padding:72px 0}.hero{padding:72px 0 90px}.hero-art{right:-35vw;opacity:.1}
 .steps li{grid-template-columns:48px 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* liquid background */
+#liquid{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+section{background:transparent}section.alt{background:rgba(0,0,0,.55)}
+footer{background:rgba(0,0,0,.7)}
+.top-bar{background:rgba(0,0,0,.6)}
