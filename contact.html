@@ -1,49 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact | ORIGIN</title>
-<meta name="description" content="Contact ORIGIN to start a project or ask about our services.">
+<meta name="description" content="Tell us what you want to achieve and let’s explore how ORIGIN can help. Based in Harare, Zimbabwe.">
+<meta property="og:title" content="Contact | ORIGIN">
+<meta property="og:description" content="Tell us what you want to achieve and let’s explore how ORIGIN can help. Based in Harare, Zimbabwe.">
 <meta name="theme-color" content="#000000">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header>
-  <a class="brand" href="index.html" aria-label="ORIGIN home"><img src="logo.png" alt=""><span aria-hidden="true">RIGIN</span></a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="work.html">Our Work</a><a href="contact.html" aria-current="page">Contact</a><a class="nav-cta" href="contact.html">Start a project</a></nav>
-</header>
-<main id="main">
+<body data-p="contact">
+<header class="top-bar"><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="ORIGIN home"><svg class="mark" role="img" aria-label="ORIGIN" width="34" height="34" viewBox="0 0 100 100"><path class="top" d="M14 50 A36 36 0 0 1 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(7 0)"/><path class="bot" d="M14 50 A36 36 0 0 0 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(-7 0)"/></svg><span>ORIGIN</span></a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<nav id="links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="work.html">Our work</a><a href="pricing.html">Pricing</a><a class="btn sm" href="contact.html" aria-current="page">Start a project</a></nav>
+</div></header>
+<main>
 
-<div class="hero short"><h1>Start a project</h1><p class="lead">Tell us about your business. We will reply with next steps and a price for your needs.</p></div>
-<section class="tight"><div class="row" style="border-top:0">
-<div><h3>Reach us directly</h3><ul class="ticks"><li><a href="mailto:originincorporate@gmail.com">originincorporate@gmail.com</a></li><li><a href="https://wa.me/263785066092">WhatsApp: 078 506 6092</a></li><li><a href="https://www.instagram.com/_origin__hq">Instagram: @_origin__hq</a></li></ul></div>
-<div><form id="enquiry" novalidate>
-<label for="name">Your name<input id="name" name="name" autocomplete="name" aria-describedby="err-name" required><span class="err" id="err-name" role="alert"></span></label>
-<label for="business">Business name (optional)<input id="business" name="business" autocomplete="organization"></label>
-<label for="email">Email<input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email" required><span class="err" id="err-email" role="alert"></span></label>
-<label for="service">Service<select id="service" name="service" aria-describedby="err-service" required><option value="">Choose a service</option><option>Website development</option><option>Social media management</option><option>Business automation</option><option>Branding and graphic design</option><option>Search engine optimisation</option><option>Website maintenance</option><option>Landing page development</option><option>Business email setup</option><option>Not sure yet</option></select><span class="err" id="err-service" role="alert"></span></label>
-<label for="budget">Budget range (optional)<select id="budget" name="budget"><option value="">Prefer not to say</option><option>Under $100</option><option>$100 to $200</option><option>$200 to $400</option><option>$400 or more</option></select></label>
-<label for="message">Tell us about your project<textarea id="message" name="message" aria-describedby="err-message" required></textarea><span class="err" id="err-message" role="alert"></span></label>
-<div><button class="btn" type="submit">Send enquiry</button></div>
-<p class="small">Sending opens your email app with your enquiry ready to send to us. Nothing is stored on this website.</p>
-<p id="sent" class="notice" hidden role="status">Your email app should now be open with your enquiry. Press send there to complete it. If nothing opened, email us at originincorporate@gmail.com.</p>
-</form></div></div></section>
-
+<section class="hero short"><div class="wrap"><p class="kick">Contact us</p><h1>Let’s build something great.</h1><p class="lead">Tell us what you want to achieve and let’s explore how ORIGIN can help.</p></div></section>
+<section class="alt"><div class="wrap two"><div>
+<form id="form" novalidate>
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Business name<input name="business" required autocomplete="organization"></label>
+<label>Email address<input name="email" type="email" required autocomplete="email"></label>
+<label>WhatsApp or contact number<input name="phone" type="tel" required autocomplete="tel"></label>
+<fieldset id="svc"><legend>Services required</legend><label class="opt"><input type="checkbox" name="service" value="Website development">Website development</label><label class="opt"><input type="checkbox" name="service" value="Social media management">Social media management</label><label class="opt"><input type="checkbox" name="service" value="Business automation">Business automation</label><label class="opt"><input type="checkbox" name="service" value="Branding and graphic design">Branding and graphic design</label><label class="opt"><input type="checkbox" name="service" value="Other">Other</label></fieldset>
+<label>Describe your project<textarea name="description" rows="4" required></textarea></label>
+<label>Estimated budget<select name="budget" required><option value="">Choose one</option><option>Under $100</option><option>$100 to $250</option><option>$250 to $500</option><option>Over $500</option><option>Not sure yet</option></select></label>
+<label>Preferred contact method<select name="contact_method" required><option value="">Choose one</option><option>WhatsApp</option><option>Email</option><option>Phone call</option></select></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="btns"><button class="btn" id="send" type="submit">Send project enquiry</button>
+<a class="btn ghost" id="book" href="https://wa.me/263785066092?text=Hi%20ORIGIN%2C%20I%27d%20like%20to%20book%20a%20call.">Book a call</a></div>
+<p id="status" role="status"></p></form></div>
+<aside><h3>Connect with ORIGIN</h3>
+<p><a class="linkrow" href="https://wa.me/263785066092">WhatsApp<span>078 506 6092</span></a>
+<a class="linkrow" href="https://www.instagram.com/_origin__hq">Instagram<span>@_origin__hq</span></a>
+<a class="linkrow" href="mailto:originincorporate@gmail.com">Email<span>originincorporate@gmail.com</span></a></p>
+<p class="m">Harare, Zimbabwe</p></aside></div></section>
 </main>
-<footer>
-  <div class="foot">
-    <div><a class="brand" href="index.html" aria-label="ORIGIN home"><img src="logo.png" alt=""><span aria-hidden="true">RIGIN</span></a>
-    <p class="small" style="margin-top:16px;max-width:320px">Everything begins somewhere.</p></div>
-    <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="work.html">Our Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h4>Services</h4><ul><li><a href="services.html#websites">Websites</a></li><li><a href="services.html#social">Social media</a></li><li><a href="services.html#automation">Automation</a></li><li><a href="services.html#branding">Branding</a></li><li><a href="services.html#seo">SEO</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="mailto:originincorporate@gmail.com">originincorporate@gmail.com</a></li><li><a href="https://wa.me/263785066092">WhatsApp 078 506 6092</a></li><li><a href="https://www.instagram.com/_origin__hq">Instagram</a></li></ul></div>
-  </div>
-  <div class="foot-b"><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="cookies.html">Cookies</a><br>© 2026 ORIGIN. Serving businesses in Zimbabwe and beyond.</div>
-</footer>
-<script src="site.js"></script>
+<footer><div class="wrap">
+<div class="fgrid"><div><a class="brand" href="index.html"><svg class="mark" role="img" aria-label="ORIGIN" width="30" height="30" viewBox="0 0 100 100"><path class="top" d="M14 50 A36 36 0 0 1 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(7 0)"/><path class="bot" d="M14 50 A36 36 0 0 0 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(-7 0)"/></svg><span>ORIGIN</span></a>
+<p class="m">Creating digital experiences with purpose.<br>Harare, Zimbabwe</p></div>
+<div><p class="kick">Pages</p><p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="services.html">Services</a> · <a href="work.html">Our work</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a></p></div>
+<div><p class="kick">Contact</p><p><a href="https://wa.me/263785066092">WhatsApp 078 506 6092</a><br><a href="https://www.instagram.com/_origin__hq">Instagram @_origin__hq</a><br><a href="mailto:originincorporate@gmail.com">originincorporate@gmail.com</a></p></div></div>
+<p class="m small">© <span id="yr">2026</span> ORIGIN · <a href="privacy.html">Privacy notice</a></p>
+</div></footer>
+<script src="config.js"></script><script src="app.js"></script>
 </body>
 </html>
