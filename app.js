@@ -68,3 +68,7 @@ if(f){
  if(rm){addEventListener("resize",()=>{size();draw(8000)});draw(8000)}
  else{addEventListener("resize",size);const loop=t=>{draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 })();
+
+/* contact links are assembled here so the number and email are not written out in the page */
+document.querySelectorAll("[data-k]").forEach(a=>{const k=a.dataset.k;
+ a.href=k==="wa"?"https://wa.me/"+["263","785","066","092"].join("")+(a.dataset.t?"?text="+encodeURIComponent(a.dataset.t):""):"mailto:"+["originincorporate","gmail.com"].join("@")});

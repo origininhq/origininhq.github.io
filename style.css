@@ -80,3 +80,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 section{background:transparent}section.alt{background:rgba(0,0,0,.55)}
 footer{background:rgba(0,0,0,.7)}
 .top-bar{background:rgba(0,0,0,.6)}
+/* social tiles */
+.socs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}
+.soc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1;border:1px solid var(--line);background:#000;text-decoration:none;font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.06em;transition:border-color .2s,transform .2s,background .2s}
+a.soc:hover{border-color:#fff;background:#fff;color:#000;transform:translateY(-3px)}
+.soc.off{color:var(--mute);border-style:dashed}.soc.off em{font:500 .62rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:2px 7px}
+@media(max-width:380px){.socs{grid-template-columns:repeat(2,1fr)}}
