@@ -86,3 +86,26 @@ footer{background:rgba(0,0,0,.7)}
 a.soc:hover{border-color:#fff;background:#fff;color:#000;transform:translateY(-3px)}
 .soc.off{color:var(--mute);border-style:dashed}.soc.off em{font:500 .62rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:2px 7px}
 @media(max-width:380px){.socs{grid-template-columns:repeat(2,1fr)}}
+/* simpler social tiles */
+.socs{grid-template-columns:repeat(6,1fr);gap:10px}
+.soc{aspect-ratio:auto;min-height:96px;padding:16px 6px;border:0;background:rgba(255,255,255,.07);font:500 .8rem Inter,sans-serif;letter-spacing:0;text-align:center}
+.soc.off{border:0;color:var(--mute);opacity:.7}.soc.off span{font-size:.72rem}
+@media(max-width:900px){.socs{grid-template-columns:repeat(3,1fr)}}
+/* contact: form on top, social icons below in one straight line */
+.narrow{max-width:860px}
+.narrow aside{margin-top:56px}
+.socs{grid-template-columns:repeat(6,1fr)!important;gap:8px}
+@media(max-width:520px){.soc{min-height:84px;padding:12px 2px;font-size:.68rem}.soc.off span{font-size:.6rem;line-height:1.2}.soc svg{width:22px;height:22px}}
+/* social icons: no boxes, plain white icons with labels, like the old site but black and white */
+.socs{gap:4px;margin:22px 0 26px}
+.soc,.soc.off{background:none!important;border:0!important;min-height:0;padding:10px 2px;gap:12px;color:#fff;transform:none}
+.soc svg{width:32px;height:32px;stroke-width:1.6}
+.soc span{font:500 .85rem Inter,sans-serif;color:#fff}
+.soc.off{opacity:1}.soc.off svg,.soc.off span{color:#fff;opacity:.4}.soc.off span{font-size:.75rem}
+a.soc{transition:opacity .2s,transform .2s}
+a.soc:hover{background:none!important;color:#fff;opacity:.7;transform:translateY(-3px)}
+@media(max-width:520px){.soc,.soc.off{min-height:0;padding:8px 0;gap:8px}.soc svg{width:26px;height:26px}.soc span{font-size:.7rem}.soc.off span{font-size:.62rem;line-height:1.2}}
+/* bigger solid icons, lighter labels like the old site */
+.soc svg{width:36px;height:36px}
+.soc span{font:400 1rem Inter,sans-serif;letter-spacing:0}.soc.off span{font-size:.85rem}
+@media(max-width:520px){.soc svg{width:28px;height:28px}.soc span{font-size:.72rem}.soc.off span{font-size:.62rem}}
