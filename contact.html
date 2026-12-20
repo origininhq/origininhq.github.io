@@ -4,50 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | ORIGIN</title>
-<meta name="description" content="Contact ORIGIN to book a call or start a project.">
+<meta name="description" content="Contact ORIGIN to start a project or ask about our services.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header>
-  <a href="index.html" class="logo"><img src="logo.png" alt="ORIGIN"></a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="services.html">Services</a>
-    <a href="work.html">Our Work</a>
-    <a href="contact.html" class="active">Contact</a>
-  </nav>
+  <a class="brand" href="index.html" aria-label="ORIGIN home"><img src="logo.png" alt=""><span aria-hidden="true">RIGIN</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="work.html">Our Work</a><a href="contact.html" aria-current="page">Contact</a><a class="nav-cta" href="contact.html">Start a project</a></nav>
 </header>
+<main id="main">
 
-<div class="hero small">
-  <h1>Let's talk.</h1>
-  <p>Tell us about your business. We reply fast.</p>
-</div>
+<div class="hero short"><h1>Start a project</h1><p class="lead">Tell us about your business. We will reply with next steps and a price for your needs.</p></div>
+<section class="tight"><div class="row" style="border-top:0">
+<div><h3>Reach us directly</h3><ul class="ticks"><li><a href="mailto:originincorporate@gmail.com">originincorporate@gmail.com</a></li><li><a href="https://wa.me/263785066092">WhatsApp: 078 506 6092</a></li><li><a href="https://www.instagram.com/_origin__hq">Instagram: @_origin__hq</a></li></ul></div>
+<div><form id="enquiry" novalidate>
+<label for="name">Your name<input id="name" name="name" autocomplete="name" aria-describedby="err-name" required><span class="err" id="err-name" role="alert"></span></label>
+<label for="business">Business name (optional)<input id="business" name="business" autocomplete="organization"></label>
+<label for="email">Email<input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email" required><span class="err" id="err-email" role="alert"></span></label>
+<label for="service">Service<select id="service" name="service" aria-describedby="err-service" required><option value="">Choose a service</option><option>Website development</option><option>Social media management</option><option>Business automation</option><option>Branding and graphic design</option><option>Search engine optimisation</option><option>Website maintenance</option><option>Landing page development</option><option>Business email setup</option><option>Not sure yet</option></select><span class="err" id="err-service" role="alert"></span></label>
+<label for="budget">Budget range (optional)<select id="budget" name="budget"><option value="">Prefer not to say</option><option>Under $100</option><option>$100 to $200</option><option>$200 to $400</option><option>$400 or more</option></select></label>
+<label for="message">Tell us about your project<textarea id="message" name="message" aria-describedby="err-message" required></textarea><span class="err" id="err-message" role="alert"></span></label>
+<div><button class="btn" type="submit">Send enquiry</button></div>
+<p class="small">Sending opens your email app with your enquiry ready to send to us. Nothing is stored on this website.</p>
+<p id="sent" class="notice" hidden role="status">Your email app should now be open with your enquiry. Press send there to complete it. If nothing opened, email us at originincorporate@gmail.com.</p>
+</form></div></div></section>
 
-<section>
-  <div class="split">
-    <div>
-      <h2>The quickest way to reach us.</h2>
-      <p class="text">Message us on WhatsApp or send an email. Say what your business does and what you need.</p>
-      <a class="btn" href="https://wa.me/263785066092?text=Hi%20ORIGIN%2C%20I%27d%20like%20to%20book%20a%20call">WhatsApp us</a>
-      <a class="btn outline" href="mailto:originincorporate@gmail.com">Email us</a>
-    </div>
-    <ul class="list">
-      <li><strong>WhatsApp</strong>078 506 6092</li>
-      <li><strong>Email</strong>originincorporate@gmail.com</li>
-      <li><strong>Instagram</strong><a href="https://www.instagram.com/_origin__hq">@_origin__hq</a></li>
-      <li><strong>Location</strong>Harare, Zimbabwe</li>
-    </ul>
-  </div>
-</section>
-
+</main>
 <footer>
-  <strong style="color:#fff;letter-spacing:.3em">ORIGIN</strong>
-  <div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="work.html">Our Work</a><a href="contact.html">Contact</a></div>
-  <div class="links"><a href="https://wa.me/263785066092">WhatsApp</a><a href="https://www.instagram.com/_origin__hq">Instagram</a><a href="mailto:originincorporate@gmail.com">originincorporate@gmail.com</a></div>
-  <p>Harare, Zimbabwe. © 2026 ORIGIN</p>
+  <div class="foot">
+    <div><a class="brand" href="index.html" aria-label="ORIGIN home"><img src="logo.png" alt=""><span aria-hidden="true">RIGIN</span></a>
+    <p class="small" style="margin-top:16px;max-width:320px">Everything begins somewhere.</p></div>
+    <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="work.html">Our Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="services.html#websites">Websites</a></li><li><a href="services.html#social">Social media</a></li><li><a href="services.html#automation">Automation</a></li><li><a href="services.html#branding">Branding</a></li><li><a href="services.html#seo">SEO</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:originincorporate@gmail.com">originincorporate@gmail.com</a></li><li><a href="https://wa.me/263785066092">WhatsApp 078 506 6092</a></li><li><a href="https://www.instagram.com/_origin__hq">Instagram</a></li></ul></div>
+  </div>
+  <div class="foot-b"><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="cookies.html">Cookies</a><br>© 2026 ORIGIN. Serving businesses in Zimbabwe and beyond.</div>
 </footer>
-
+<script src="site.js"></script>
 </body>
 </html>
