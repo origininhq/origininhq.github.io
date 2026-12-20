@@ -26,7 +26,7 @@ if(f){
    location.href="mailto:"+EM+"?subject="+encodeURIComponent("Project enquiry: "+d.service)+"&body="+encodeURIComponent(Object.entries(d).map(x=>x.join(": ")).join("\n"));
    out.textContent="Your email app should open with the enquiry. Press send there to deliver it.";return}
   send.disabled=true;out.textContent="Sending…";
-  try{const r=await fetch(C.supabaseUrl+"/rest/v1/enquiries",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)});
+  try{const r=await fetch(C.supabaseUrl+"/rest/v1/enquiries",{method:"POST",headers:Object.assign({apikey:C.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},C.supabaseAnonKey.startsWith("eyJ")?{Authorization:"Bearer "+C.supabaseAnonKey}:{}),body:JSON.stringify(d)});
    if(!r.ok)throw 0;f.reset();out.textContent="Enquiry received. We’ll be in touch."}
   catch{out.textContent="That didn’t send. Try again or message us on WhatsApp."}
   send.disabled=false}}

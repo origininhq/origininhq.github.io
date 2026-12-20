@@ -1,4 +1,3 @@
-/* Fill these in later, using the NEW ORIGIN Supabase project.
-   The anon (publishable) key is public by design; never put a service-role key here.
-   While supabaseUrl is empty, the contact form opens an email to originincorporate@gmail.com instead. */
-window.ORIGIN_CONFIG={supabaseUrl:"",supabaseAnonKey:""};
+/* ORIGIN Supabase connection. The publishable key is public by design.
+   Never put a secret or service_role key in this file. */
+window.ORIGIN_CONFIG={supabaseUrl:"https://ogfedksljzbsivcbyslp.supabase.co",supabaseAnonKey:"sb_publishable_poYEXKma6dlaxfXEWhPpOA_fp7xWHda"};
