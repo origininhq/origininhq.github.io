@@ -42,7 +42,7 @@ if(f){
   for(int i=0;i<4;i++){float f=float(i)+1.;p+=vec2(sin(p.y*.84*f+t*f+f),cos(p.x*.72*f-t*f*.8))*(.55/f);}
   return sin(p.x*1.3+p.y*.7)+.6*sin(p.y*1.9-p.x*.5);}
  void main(){
-  vec2 uv=gl_FragCoord.xy/R;vec2 p=(uv-.5)*vec2(R.x/R.y,1.)*6.5;float e=.02;
+  vec2 uv=gl_FragCoord.xy/R;vec2 p=(uv-.5)*vec2(R.x/R.y,1.)*9.;float e=.02;
   float h0=H(p);
   vec3 n=normalize(vec3(H(p-vec2(e,0.))-H(p+vec2(e,0.)),H(p-vec2(0.,e))-H(p+vec2(0.,e)),e*3.));
   vec3 L=normalize(vec3(-.35+(M.x-.5)*.8,.55+(M.y-.5)*.6,.75));
