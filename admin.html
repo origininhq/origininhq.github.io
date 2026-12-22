@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Enquiries | ORIGIN</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh}
+.hide{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.box{width:100%;max-width:420px;border:1px solid var(--line);background:#000;padding:36px 30px}
+.box .brand{justify-content:center;margin-bottom:26px}
+.box h1{font-size:1.9rem;max-width:none}
+.err{color:#fff;border:1px solid #fff;padding:10px 12px;margin:0}
+.ahead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.ahead .l{display:flex;align-items:center;gap:14px}
+.me{display:flex;align-items:center;gap:10px;font-weight:500}
+.av{width:38px;height:38px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;font:700 1rem "Space Grotesk",sans-serif}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.tab{background:none;color:#fff;border:1px solid #555;padding:10px 18px;font:500 .9rem Inter,sans-serif;cursor:pointer}
+.tab b{margin-left:6px;color:inherit}.tab.on{background:#fff;color:#000;border-color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding-bottom:60px}
+.enq{border:1px solid var(--line);background:#000;padding:22px;display:flex;flex-direction:column;gap:12px}
+.enq.isnew{border-color:#fff}
+.top2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.top2 h3{margin:0;font-size:1.25rem}.top2 small{color:var(--mute);white-space:nowrap;font-size:.8rem}
+.biz{color:var(--mute);margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid #555;padding:3px 11px;font-size:.8rem;border-radius:20px;color:#ddd}.chip.pref{border-color:#fff;color:#fff}
+.desc{color:#fff;margin:0;white-space:pre-wrap;word-break:break-word}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{flex:1;text-align:center;padding:10px 6px}
+.row{display:flex;align-items:center;gap:12px}.row label{font-weight:500;color:var(--mute);min-width:52px}.row select{margin:0}
+textarea.nt{margin:0;min-height:64px;resize:vertical;font-size:.9rem}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:.8rem}
+.del{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;text-decoration:underline}
+.empty{color:var(--mute);padding:40px 0}
+</style>
+</head>
+<body>
+<section id="login" class="login hide" style="border:0;background:none">
+<div class="box">
+<a class="brand" href="index.html" aria-label="ORIGIN"><svg class="mark" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 50 A36 36 0 0 1 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(7 0)"/><path d="M14 50 A36 36 0 0 0 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(-7 0)"/></svg><span>ORIGIN</span></a>
+<h1>Admin sign in</h1>
+<p>For ORIGIN co-founders only.</p>
+<form id="lf" style="margin-top:18px">
+<label>Email<input id="em" type="email" autocomplete="username" required></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<p id="lerr" class="err hide" role="alert"></p>
+<button class="btn" id="lbtn" type="submit">Sign in</button>
+</form></div></section>
+
+<div id="app" class="hide"><div class="wrap">
+<div class="ahead"><div class="l"><svg class="mark" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 50 A36 36 0 0 1 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(7 0)"/><path d="M14 50 A36 36 0 0 0 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(-7 0)"/></svg><span class="kick" style="margin:0">Enquiries</span></div>
+<div class="me"><span class="av" id="av"></span><span id="who"></span>
+<button class="btn ghost sm" id="refresh" type="button">Refresh</button><button class="btn ghost sm" id="out" type="button">Sign out</button></div></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<p id="gerr" class="err hide" role="alert"></p>
+<div class="list" id="list"></div>
+</div></div>
+
+<script src="config.js"></script>
+<script>
+(()=>{
+const C=window.ORIGIN_CONFIG||{},U=C.supabaseUrl,K=C.supabaseAnonKey;
+const $=s=>document.querySelector(s);
+const ST=["new","contacted","won","lost"],cap=s=>s[0].toUpperCase()+s.slice(1);
+let S=null,me=null,rows=[],filter="all";
+try{S=JSON.parse(localStorage.getItem("origin_admin")||"null")}catch(e){}
+
+function h(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n==="class")e.className=v;else if(n.startsWith("on"))e[n]=v;else if(v!=null)e.setAttribute(n,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e}
+function phoneDigits(p){p=String(p||"").trim();let d=p.replace(/\D/g,"");if(!d)return"";if(p.startsWith("+"))return d;if(d.startsWith("00"))return d.slice(2);if(d.startsWith("0"))return"263"+d.slice(1);return d}
+function save(j){S={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:(j.user&&j.user.id)||(S&&S.uid)};localStorage.setItem("origin_admin",JSON.stringify(S))}
+function logout(m){S=null;me=null;localStorage.removeItem("origin_admin");$("#app").classList.add("hide");$("#login").classList.remove("hide");const e=$("#lerr");if(m){e.textContent=m;e.classList.remove("hide")}else e.classList.add("hide")}
+async function token(grant,body){const r=await fetch(U+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Sign in failed");save(j);return j}
+async function api(path,opt){opt=opt||{};
+ if(S&&Date.now()>S.exp){try{await token("refresh_token",{refresh_token:S.refresh})}catch(e){logout("Your session ended. Please sign in again.");throw e}}
+ const r=await fetch(U+"/rest/v1/"+path,Object.assign({},opt,{headers:Object.assign({apikey:K,Authorization:"Bearer "+S.access,"Content-Type":"application/json",Prefer:"return=representation"},opt.headers||{})}));
+ if(r.status===401){logout("Your session ended. Please sign in again.");throw new Error("401")}
+ if(!r.ok)throw new Error("Request failed ("+r.status+")");
+ const t=await r.text();return t?JSON.parse(t):[]}
+
+function gerr(m){const e=$("#gerr");if(m){e.textContent=m;e.classList.remove("hide")}else e.classList.add("hide")}
+async function enter(){
+ try{const p=await api("staff?select=display_name&user_id=eq."+S.uid);
+  if(!p.length){logout("This account does not have admin access.");return}
+  me=p[0].display_name}catch(e){if(S)logout("Could not check your access. Try again.");return}
+ $("#who").textContent=me;$("#av").textContent=(me.replace(/^Mr\s+/i,"")[0]||"?").toUpperCase();
+ $("#login").classList.add("hide");$("#app").classList.remove("hide");load()}
+async function load(){try{gerr();rows=await api("enquiries?select=*&order=created_at.desc");render()}catch(e){if(S)gerr("Could not load enquiries. Tap Refresh to try again.")}}
+
+async function patch(r,body){try{gerr();const o=await api("enquiries?id=eq."+r.id,{method:"PATCH",body:JSON.stringify(body)});if(o[0])Object.assign(r,o[0]);render()}catch(e){if(S){gerr("That change didn't save. Try again.");render()}}}
+async function del(r){if(!confirm("Delete this enquiry permanently?"))return;try{await api("enquiries?id=eq."+r.id,{method:"DELETE"});rows=rows.filter(x=>x.id!==r.id);render()}catch(e){if(S)gerr("Could not delete. Try again.")}}
+
+function render(){
+ const cnt=s=>s==="all"?rows.length:rows.filter(r=>r.status===s).length;
+ const tabs=$("#tabs");tabs.replaceChildren(...["all",...ST].map(s=>h("button",{class:"tab"+(filter===s?" on":""),type:"button",role:"tab",onclick:()=>{filter=s;render()}},cap(s),h("b",{},String(cnt(s))))));
+ const list=$("#list"),v=filter==="all"?rows:rows.filter(r=>r.status===filter);
+ if(!v.length){list.replaceChildren(h("p",{class:"empty"},"No enquiries here yet."));return}
+ list.replaceChildren(...v.map(card))}
+
+function card(r){
+ const d=phoneDigits(r.phone),when=new Date(r.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+ const chips=[...String(r.service||"").split(",").map(s=>s.trim()).filter(Boolean),r.budget].filter(Boolean).map(t=>h("span",{class:"chip"},t));
+ if(r.contact_method)chips.push(h("span",{class:"chip pref"},"Prefers "+r.contact_method));
+ const sel=h("select",{"aria-label":"Status",onchange:e=>patch(r,{status:e.target.value,handled_by:me})},...ST.map(s=>h("option",{value:s,selected:s===r.status?"":null},cap(s))));
+ sel.value=r.status;
+ const nt=h("textarea",{class:"nt",placeholder:"Private notes",maxlength:"5000",onblur:e=>{if(e.target.value!==(r.notes||""))patch(r,{notes:e.target.value,handled_by:me})}});nt.value=r.notes||"";
+ return h("article",{class:"enq"+(r.status==="new"?" isnew":"")},
+  h("div",{class:"top2"},h("h3",{},r.name),h("small",{},when)),
+  r.business?h("p",{class:"biz"},r.business):null,
+  h("div",{class:"chips"},chips),
+  h("p",{class:"desc"},r.description||""),
+  h("div",{class:"acts"},
+   d?h("a",{class:"btn ghost sm",href:"https://wa.me/"+d,target:"_blank",rel:"noopener"},"WhatsApp"):null,
+   r.email?h("a",{class:"btn ghost sm",href:"mailto:"+r.email},"Email"):null,
+   r.phone?h("a",{class:"btn ghost sm",href:"tel:"+String(r.phone).replace(/[^\d+]/g,"")},"Call"):null),
+  h("div",{class:"row"},h("label",{},"Status"),sel),
+  nt,
+  h("div",{class:"meta"},h("span",{},r.handled_by?"Last updated by "+r.handled_by:"Not handled yet"),h("button",{class:"del",type:"button",onclick:()=>del(r)},"Delete")))}
+
+$("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lbtn"),er=$("#lerr");er.classList.add("hide");
+ if(!U||!K){er.textContent="Site is not connected to the database.";er.classList.remove("hide");return}
+ b.disabled=true;b.textContent="Signing in…";
+ try{await token("password",{email:$("#em").value.trim(),password:$("#pw").value});$("#pw").value="";await enter()}
+ catch(x){er.textContent=/invalid/i.test(x.message)?"Wrong email or password.":x.message;er.classList.remove("hide")}
+ b.disabled=false;b.textContent="Sign in"};
+$("#out").onclick=()=>logout();
+$("#refresh").onclick=load;
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me&&document.activeElement.tagName!=="TEXTAREA")load()});
+if(S&&U&&K)enter();else $("#login").classList.remove("hide");
+})();
+</script>
+</body>
+</html>
