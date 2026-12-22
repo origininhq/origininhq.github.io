@@ -39,12 +39,29 @@ textarea.nt{margin:0;min-height:64px;resize:vertical;font-size:.9rem}
 .meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:.8rem}
 .del{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;text-decoration:underline}
 .empty{color:var(--mute);padding:40px 0}
+.lnk{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:inherit;padding:0}.links{margin:18px 0 0;color:var(--mute);font-size:.9rem;display:flex;gap:6px 14px;flex-wrap:wrap}.ok{border:1px solid #fff;padding:10px 12px;margin:0;color:#fff}.panel{border:1px solid var(--line);padding:20px;margin:20px 0 0;display:grid;gap:12px;max-width:420px}
+.adm{font:600 .7rem "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;border:1px solid #fff;padding:3px 8px;margin-left:6px}
+.login{min-height:calc(100vh - 68px)}
+.box{background:rgba(0,0,0,.72);backdrop-filter:blur(10px)}
+.enq{background:rgba(0,0,0,.72);backdrop-filter:blur(10px)}
+.tab{background:rgba(0,0,0,.5)}.tab.on{background:#fff}
+.me .btn{margin:0}.top-bar .me{gap:10px}
+@media(max-width:560px){#who{display:none}.top-bar .me .btn{padding:9px 12px}}
+.greet{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(0,0,0,.62);backdrop-filter:blur(14px);opacity:0;transition:opacity .7s;cursor:pointer}
+.greet.on{opacity:1}
+.greet .g{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}.greet.on .g{opacity:1;transform:none}
+.greet h2{font-size:clamp(2rem,7vw,4.4rem);max-width:17ch;margin:0 auto .35em}
+.greet .gs{font-size:clamp(1.05rem,2.6vw,1.4rem);color:#fff;max-width:36ch;margin:0 auto .6em}
+.greet .gc{color:var(--mute);min-height:1.6em;margin:0 auto 1.4em}
+.greet .mark{margin:0 auto 22px;display:block}
+@media(prefers-reduced-motion:reduce){.greet,.greet .g{transition:none}}
 </style>
 </head>
 <body>
+<header class="top-bar"><div class="wrap bar"><a class="brand" href="index.html" aria-label="ORIGIN website"><svg class="mark" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path class="top" d="M14 50 A36 36 0 0 1 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(7 0)"/><path class="bot" d="M14 50 A36 36 0 0 0 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(-7 0)"/></svg><span>ORIGIN</span><span class="adm">Admin</span></a><div class="me hide" id="meBox"><span class="av" id="av"></span><span id="who"></span><button class="btn ghost sm" id="refresh" type="button">Refresh</button><button class="btn ghost sm" id="out" type="button">Sign out</button></div></div></header>
 <section id="login" class="login hide" style="border:0;background:none">
 <div class="box">
-<a class="brand" href="index.html" aria-label="ORIGIN"><svg class="mark" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 50 A36 36 0 0 1 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(7 0)"/><path d="M14 50 A36 36 0 0 0 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(-7 0)"/></svg><span>ORIGIN</span></a>
+<div id="v-in">
 <h1>Admin sign in</h1>
 <p>For ORIGIN co-founders only.</p>
 <form id="lf" style="margin-top:18px">
@@ -52,12 +69,12 @@ textarea.nt{margin:0;min-height:64px;resize:vertical;font-size:.9rem}
 <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
 <p id="lerr" class="err hide" role="alert"></p>
 <button class="btn" id="lbtn" type="submit">Sign in</button>
-</form></div></section>
+</form>
+</div>
+</div></section>
 
 <div id="app" class="hide"><div class="wrap">
-<div class="ahead"><div class="l"><svg class="mark" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 50 A36 36 0 0 1 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(7 0)"/><path d="M14 50 A36 36 0 0 0 86 50" fill="none" stroke="currentColor" stroke-width="14" transform="translate(-7 0)"/></svg><span class="kick" style="margin:0">Enquiries</span></div>
-<div class="me"><span class="av" id="av"></span><span id="who"></span>
-<button class="btn ghost sm" id="refresh" type="button">Refresh</button><button class="btn ghost sm" id="out" type="button">Sign out</button></div></div>
+<p class="kick" style="margin:38px 0 0">Enquiries</p>
 <div class="tabs" id="tabs" role="tablist"></div>
 <p id="gerr" class="err hide" role="alert"></p>
 <div class="list" id="list"></div>
@@ -75,7 +92,7 @@ try{S=JSON.parse(localStorage.getItem("origin_admin")||"null")}catch(e){}
 function h(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n==="class")e.className=v;else if(n.startsWith("on"))e[n]=v;else if(v!=null)e.setAttribute(n,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e}
 function phoneDigits(p){p=String(p||"").trim();let d=p.replace(/\D/g,"");if(!d)return"";if(p.startsWith("+"))return d;if(d.startsWith("00"))return d.slice(2);if(d.startsWith("0"))return"263"+d.slice(1);return d}
 function save(j){S={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:(j.user&&j.user.id)||(S&&S.uid)};localStorage.setItem("origin_admin",JSON.stringify(S))}
-function logout(m){S=null;me=null;localStorage.removeItem("origin_admin");$("#app").classList.add("hide");$("#login").classList.remove("hide");const e=$("#lerr");if(m){e.textContent=m;e.classList.remove("hide")}else e.classList.add("hide")}
+function logout(m){S=null;me=null;localStorage.removeItem("origin_admin");$("#app").classList.add("hide");$("#meBox").classList.add("hide");$("#login").classList.remove("hide");const e=$("#lerr");if(m){e.textContent=m;e.classList.remove("hide")}else e.classList.add("hide")}
 async function token(grant,body){const r=await fetch(U+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Sign in failed");save(j);return j}
 async function api(path,opt){opt=opt||{};
  if(S&&Date.now()>S.exp){try{await token("refresh_token",{refresh_token:S.refresh})}catch(e){logout("Your session ended. Please sign in again.");throw e}}
@@ -85,12 +102,65 @@ async function api(path,opt){opt=opt||{};
  const t=await r.text();return t?JSON.parse(t):[]}
 
 function gerr(m){const e=$("#gerr");if(m){e.textContent=m;e.classList.remove("hide")}else e.classList.add("hide")}
+/*GREET*/
+const GD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const GP={
+ morning:{m:["Good morning, {n}","Morning, {n}. How did you sleep?","Rise and shine, {n}","Hello, {n}. How are you today?","What's popping this morning, {n}?"],
+  s:["Having a good {D} morning?","Hope you slept well, sir.","Coffee first, then enquiries.","A fresh day. Let's see who came knocking."]},
+ afternoon:{m:["Good afternoon, {n}","How's your afternoon going, {n}?","Hello, {n}. How are you today?","What's popping today, {n}?","Welcome back, {n}"],
+  s:["Having a good {D} afternoon?","Hope the day has been kind to you.","Let's see what has come in.","Don't forget to have lunch, sir."]},
+ evening:{m:["Good evening, {n}","How was your day, {n}?","Evening, {n}. What's popping?","Welcome back, {n}","Hello, {n}. How are you this evening?"],
+  s:["Hope your {D} evening is treating you well.","Winding down or pushing on?","Let's see what the day brought in."]},
+ night:{m:["Good evening, {n}","How is your night, sir?","Still at it, {n}?","Hello, {n}. How is the night treating you?"],
+  s:["It's getting late. Don't forget to rest.","Let's make it a quick check-in.","Hope you had a productive {D}."]},
+ late:{m:["Still up, {n}?","How is your night, sir?","The night shift, {n}?","Burning the midnight oil, {n}?"],
+  s:["Good things get built at night, but sleep matters too.","Don't stay up too long, sir.","Quick look, then get some rest."]}};
+const GW=[["Happy Sunday. Rest well before the week begins."],["Happy Monday! New week, new opportunities.","A fresh week. Let's make it count."],["Happy Tuesday. Keep the momentum going."],["Happy Wednesday. Halfway there."],["Happy Thursday. Almost the weekend."],["Happy Friday! Finish strong."],["Happy Saturday. Even founders deserve a break."]];
+function gSpecial(d){const m=d.getMonth()+1,t=d.getDate(),w=d.getDay();
+ if(m===1&&t===1)return["Happy New Year, {n}","A fresh year. Let's make it ORIGIN's best."];
+ if(m===12&&t===31)return["The last day of the year, {n}","What a year it has been."];
+ if(m===12&&t===25)return["Merry Christmas, {n}","Wishing you and your family a blessed day."];
+ if(m===12&&t===26)return["Happy Boxing Day, {n}","I hope you're getting some rest."];
+ if(m===12&&t===22)return["Happy Unity Day, {n}","A proud day for Zimbabwe."];
+ if(m===4&&t===18)return["Happy Independence Day, {n}","Proud to be building from Zimbabwe."];
+ if(m===5&&t===1)return["Happy Workers' Day, {n}","You've earned a good one."];
+ if(m===5&&t===25)return["Happy Africa Day, {n}","Building for Africa, one project at a time."];
+ if(m===8&&w===1&&t>=8&&t<=14)return["Happy Heroes' Day, {n}","Remembering those who paved the way."];
+ if(m===8&&w===2&&t>=9&&t<=15)return["Happy Defence Forces Day, {n}","Honouring those who keep us safe."];
+ if(t===1)return["Happy new month, {n}","A new month, a new chance to grow ORIGIN."];
+ return null}
+const gPick=a=>a[Math.floor(Math.random()*a.length)];
+function gMake(d,name){
+ const h=d.getHours(),b=h<5?"late":h<12?"morning":h<17?"afternoon":h<21?"evening":"night",D=GD[d.getDay()],sp=gSpecial(d);
+ let main,sub;
+ if(sp){main=sp[0];sub=sp[1]}
+ else{let last="";try{last=localStorage.getItem("origin_greet")||""}catch(e){}
+  main=gPick(GP[b].m);if(main===last)main=gPick(GP[b].m);
+  try{localStorage.setItem("origin_greet",main)}catch(e){}
+  sub=(b!=="late"&&Math.random()<.4)?gPick(GW[d.getDay()]):gPick(GP[b].s)}
+ const f=x=>x.replace(/\{n\}/g,name).replace(/\{D\}/g,D);
+ return{kick:d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+" · "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),main:f(main),sub:f(sub)}}
+function greet(p){
+ const g=gMake(new Date(),me||"");
+ const o=h("div",{class:"greet",role:"dialog","aria-label":"Welcome"});
+ const cnt=h("p",{class:"gc g"});cnt.style.transitionDelay="1.5s";
+ const btn=h("button",{class:"btn ghost sm g",type:"button"},"Continue");btn.style.transitionDelay="1.8s";
+ const k=h("p",{class:"kick g"},g.kick),t=h("h2",{class:"g"},g.main),s2=h("p",{class:"gs g"},g.sub);
+ t.style.transitionDelay=".35s";s2.style.transitionDelay=".9s";
+ o.append(h("div",{},h("svg",{}),k,t,s2,cnt,btn));
+ o.firstChild.firstChild.remove();
+ let done=false;const close=()=>{if(done)return;done=true;o.classList.remove("on");setTimeout(()=>o.remove(),800)};
+ o.onclick=close;document.addEventListener("keydown",function esc(e){if(e.key==="Escape"||e.key==="Enter"){close();document.removeEventListener("keydown",esc)}});
+ document.body.append(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("on")));
+ setTimeout(close,6500);
+ Promise.resolve(p).then(()=>{const n=rows.filter(r=>r.status==="new").length;cnt.textContent=n?(n===1?"1 new enquiry is waiting for you.":n+" new enquiries are waiting for you."):"No new enquiries right now."})}
+/*ENDGREET*/
 async function enter(){
  try{const p=await api("staff?select=display_name&user_id=eq."+S.uid);
   if(!p.length){logout("This account does not have admin access.");return}
   me=p[0].display_name}catch(e){if(S)logout("Could not check your access. Try again.");return}
  $("#who").textContent=me;$("#av").textContent=(me.replace(/^Mr\s+/i,"")[0]||"?").toUpperCase();
- $("#login").classList.add("hide");$("#app").classList.remove("hide");load()}
+ $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#meBox").classList.remove("hide");greet(load())}
 async function load(){try{gerr();rows=await api("enquiries?select=*&order=created_at.desc");render()}catch(e){if(S)gerr("Could not load enquiries. Tap Refresh to try again.")}}
 
 async function patch(r,body){try{gerr();const o=await api("enquiries?id=eq."+r.id,{method:"PATCH",body:JSON.stringify(body)});if(o[0])Object.assign(r,o[0]);render()}catch(e){if(S){gerr("That change didn't save. Try again.");render()}}}
@@ -123,6 +193,7 @@ function card(r){
   nt,
   h("div",{class:"meta"},h("span",{},r.handled_by?"Last updated by "+r.handled_by:"Not handled yet"),h("button",{class:"del",type:"button",onclick:()=>del(r)},"Delete")))}
 
+
 $("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lbtn"),er=$("#lerr");er.classList.add("hide");
  if(!U||!K){er.textContent="Site is not connected to the database.";er.classList.remove("hide");return}
  b.disabled=true;b.textContent="Signing in…";
@@ -134,6 +205,46 @@ $("#refresh").onclick=load;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me&&document.activeElement.tagName!=="TEXTAREA")load()});
 if(S&&U&&K)enter();else $("#login").classList.remove("hide");
 })();
+</script>
+<script>const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* liquid chrome background (WebGL). Falls back to plain black if WebGL is unavailable. */
+(()=>{
+ const cv=document.createElement("canvas");cv.id="liquid";cv.setAttribute("aria-hidden","true");document.body.prepend(cv);
+ const gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});
+ if(!gl)return;
+ const vs="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+ const fs=`precision mediump float;uniform vec2 R;uniform float T;uniform vec2 M;
+ float H(vec2 p){float t=T*.12;
+  for(int i=0;i<4;i++){float f=float(i)+1.;p+=vec2(sin(p.y*.84*f+t*f+f),cos(p.x*.72*f-t*f*.8))*(.55/f);}
+  return sin(p.x*1.3+p.y*.7)+.6*sin(p.y*1.9-p.x*.5);}
+ void main(){
+  vec2 uv=gl_FragCoord.xy/R;vec2 p=(uv-.5)*vec2(R.x/R.y,1.)*9.;float e=.02;
+  float h0=H(p);
+  vec3 n=normalize(vec3(H(p-vec2(e,0.))-H(p+vec2(e,0.)),H(p-vec2(0.,e))-H(p+vec2(0.,e)),e*3.));
+  vec3 L=normalize(vec3(-.35+(M.x-.5)*.8,.55+(M.y-.5)*.6,.75));
+  vec3 Hh=normalize(L+vec3(0.,0.,1.));
+  float spec=pow(max(dot(n,Hh),0.),60.);
+  float band=pow(.5+.5*sin(n.x*7.+n.y*5.+h0*.8),10.);
+  float rim=pow(1.-n.z,2.5);
+  float c=(spec+band*rim*.9)*.7;
+  c*=smoothstep(1.4,.15,length(uv-.5)*1.5);
+  gl_FragColor=vec4(vec3(pow(c,.9)),1.);}`;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);
+ if(!gl.getProgramParameter(pg,gl.LINK_STATUS))return;
+ gl.useProgram(pg);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const al=gl.getAttribLocation(pg,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ const uR=gl.getUniformLocation(pg,"R"),uT=gl.getUniformLocation(pg,"T"),uM=gl.getUniformLocation(pg,"M");
+ let mx=.5,my=.5,tx=.5,ty=.5;
+ const size=()=>{const q=innerWidth<800?.45:.6;cv.width=Math.max(2,innerWidth*q|0);cv.height=Math.max(2,innerHeight*q|0);gl.viewport(0,0,cv.width,cv.height)};
+ const draw=t=>{mx+=(tx-mx)*.05;my+=(ty-my)*.05;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t/1000);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+ size();
+ addEventListener("pointermove",e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight});
+ if(rm){addEventListener("resize",()=>{size();draw(8000)});draw(8000)}
+ else{addEventListener("resize",size);const loop=t=>{draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+})();
+
 </script>
 </body>
 </html>
