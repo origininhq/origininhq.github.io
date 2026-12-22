@@ -1,4 +1,4 @@
-:root{--bg:#000;--alt:#0b0b0b;--fg:#fff;--mute:#a3a3a3;--line:#262626}
+:root{--gold:#F2B544;--bg:#000;--alt:#0b0b0b;--fg:#fff;--mute:#a3a3a3;--line:#262626}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.035em;font-weight:700}
@@ -109,3 +109,22 @@ a.soc:hover{background:none!important;color:#fff;opacity:.7;transform:translateY
 .soc svg{width:36px;height:36px}
 .soc span{font:400 1rem Inter,sans-serif;letter-spacing:0}.soc.off span{font-size:.85rem}
 @media(max-width:520px){.soc svg{width:28px;height:28px}.soc span{font-size:.72rem}.soc.off span{font-size:.62rem}}
+
+/* sunrise gold accent: one colour, used sparingly. Logo, text and backgrounds stay black and white. */
+::selection{background:var(--gold);color:#000}
+:focus-visible{outline-color:var(--gold)}
+input[type=checkbox]{accent-color:var(--gold)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.btn{background:var(--gold);border-color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);border-color:var(--gold);color:#000!important}
+.btn.inv{color:var(--gold)!important}
+.kick,.num{color:var(--gold)}
+h1 em{color:var(--gold)}
+nav a[aria-current]:not(.btn){border-bottom-color:var(--gold)}
+.card:hover{border-color:var(--gold)}
+.work .tag{border-color:var(--gold);color:var(--gold)}.work .arrow{color:var(--gold)}
+.price{color:var(--gold)}
+.line:hover span{color:var(--gold)}
+.flow li.on{border-color:var(--gold)}
+footer a:hover{color:var(--gold)}
+a.soc:hover{color:var(--gold);opacity:1}
