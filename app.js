@@ -51,11 +51,10 @@ if(f){
   vec3 H2=normalize(L2+vec3(0.,0.,1.));
   float d1=max(dot(n,Hh),0.),d2=max(dot(n,H2),0.);
   float rim=pow(1.-n.z,2.5);
-  float band=pow(.5+.5*sin(n.x*7.+n.y*5.+h0*.8),10.)*rim*1.3;
-  float c=pow(d1,48.)*1.5+pow(d2,70.)*1.1+band+pow(d1,6.)*.16+.015;
-  c*=.5+.5*smoothstep(1.6,.1,length(uv-.5)*1.5);
-  c=pow(min(c,1.2),.8);
-  gl_FragColor=vec4(c*.93,c*.96,c,1.);}`;
+  float band=pow(.5+.5*sin(n.x*7.+n.y*5.+h0*.8),10.)*rim;
+  float c=(pow(d1,60.)*1.4+pow(d2,90.)*.3+band*1.1)*.75;
+  c*=smoothstep(1.4,.15,length(uv-.5)*1.5);
+  gl_FragColor=vec4(vec3(pow(min(c,1.),.9)),1.);}`;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
  const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);
  if(!gl.getProgramParameter(pg,gl.LINK_STATUS))return;

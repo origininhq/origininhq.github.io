@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap");
 :root{--gold:#F2B544;--bg:#000;--alt:#0b0b0b;--fg:#fff;--mute:#a3a3a3;--line:#262626}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
@@ -129,13 +130,35 @@ nav a[aria-current]:not(.btn){border-bottom-color:var(--gold)}
 footer a:hover{color:var(--gold)}
 a.soc:hover{color:var(--gold);opacity:1}
 
-/* brighter liquid: lighter overlays, glow for readability, shining logo */
-section.alt{background:rgba(0,0,0,.42)}
-footer{background:rgba(0,0,0,.5)}
-.top-bar{background:rgba(0,0,0,.5)}
-.hero .wrap h1,.hero .wrap p{text-shadow:0 2px 22px rgba(0,0,0,.75)}
-.hero-art{opacity:.55;filter:drop-shadow(0 0 22px rgba(255,255,255,.28));animation:glow 5s ease-in-out infinite}
-@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,255,255,.18))}50%{filter:drop-shadow(0 0 34px rgba(255,255,255,.5))}}
-.brand .mark{animation:glow 6s ease-in-out infinite}
-@media(max-width:800px){.hero-art{opacity:.3}}
-@media(prefers-reduced-motion:reduce){.hero-art,.brand .mark{animation:none}}
+/* slightly stronger logo shine */
+.hero-art{opacity:.18;filter:drop-shadow(0 0 14px rgba(255,255,255,.2))}
+@media(max-width:800px){.hero-art{opacity:.12}}
+
+/* calm, modern, professional typography and softer buttons */
+:root{--head:Manrope,Inter,system-ui,sans-serif}
+body{font:400 17px/1.7 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+p{color:#b4b4b4}.lead{color:#ececec;font-size:1.2rem;line-height:1.6}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.03em}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.06;max-width:16ch}
+h2{font-size:clamp(1.75rem,4.2vw,2.9rem);line-height:1.12;max-width:20ch}
+h3{font-size:1.15rem;line-height:1.3;letter-spacing:-.015em}
+.kick{font:600 .72rem Inter,sans-serif;letter-spacing:.2em}
+.num{font:500 .8rem Inter,sans-serif;letter-spacing:.14em}
+.brand{font:700 1rem var(--head);letter-spacing:.3em}
+nav{font-weight:500}
+.price{font:600 1.75rem var(--head);letter-spacing:-.03em}
+.line span{font:600 clamp(1.4rem,4vw,2.4rem) var(--head);letter-spacing:-.03em}
+.work .tag{font:600 .68rem Inter,sans-serif;letter-spacing:.14em;border-radius:999px;padding:4px 11px}
+/* buttons: pill shaped, sentence case, calm */
+.btn{font:500 .95rem Inter,sans-serif;letter-spacing:.01em;text-transform:none;border-radius:999px;padding:14px 30px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(242,181,68,.22)}
+.btn.ghost{border-color:rgba(255,255,255,.4)}.btn.ghost:hover{box-shadow:0 10px 32px rgba(242,181,68,.18)}
+.btn.inv:hover{box-shadow:0 10px 32px rgba(0,0,0,.3)}
+.btn.sm{padding:10px 22px;font-size:.88rem}
+nav .btn{padding:10px 22px;font-size:.9rem}
+/* softer shapes */
+.card{border-radius:18px}.enq,.box,.demo,fieldset{border-radius:16px}
+input,select,textarea{border-radius:12px;border-color:rgba(255,255,255,.28)}
+.soc{border-radius:14px}
+.top-bar{border-bottom-color:rgba(255,255,255,.12)}
+@media(max-width:800px){h1{font-size:clamp(2.2rem,10vw,3rem)}}
