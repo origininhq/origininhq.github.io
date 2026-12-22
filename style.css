@@ -128,3 +128,14 @@ nav a[aria-current]:not(.btn){border-bottom-color:var(--gold)}
 .flow li.on{border-color:var(--gold)}
 footer a:hover{color:var(--gold)}
 a.soc:hover{color:var(--gold);opacity:1}
+
+/* brighter liquid: lighter overlays, glow for readability, shining logo */
+section.alt{background:rgba(0,0,0,.42)}
+footer{background:rgba(0,0,0,.5)}
+.top-bar{background:rgba(0,0,0,.5)}
+.hero .wrap h1,.hero .wrap p{text-shadow:0 2px 22px rgba(0,0,0,.75)}
+.hero-art{opacity:.55;filter:drop-shadow(0 0 22px rgba(255,255,255,.28));animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,255,255,.18))}50%{filter:drop-shadow(0 0 34px rgba(255,255,255,.5))}}
+.brand .mark{animation:glow 6s ease-in-out infinite}
+@media(max-width:800px){.hero-art{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.hero-art,.brand .mark{animation:none}}
